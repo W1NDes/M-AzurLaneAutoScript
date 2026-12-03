@@ -17,7 +17,7 @@ class EventStory(UI):
         event.run()
 
     def run(self):
-        if datetime.now() < datetime(2026, 11, 5, 12, 0, 0):#eventSet
+        if datetime.now() < datetime(2026, 12, 10, 12, 0, 0):#eventSet
             self.run_event_story()
         else:
             logger.info('Event story expired')
