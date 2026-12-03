@@ -77,12 +77,9 @@ class LoginHandler(UI):
                 continue
             if self.appear_then_click(LOGIN_ANNOUNCE_2, offset=(30, 30), interval=5):
                 continue
-            if self.appear(EVENT_LIST_CHECK, offset=(30, 30), interval=5):
+            if self.appear(EVENT_LIST_CHECK, offset=(30, 30), interval=5) \
+                    or self.appear(RERUN_SELECT_CHECK, offset=(30, 30), interval=5):
                 self.device.click(BACK_ARROW)
-                continue
-            # rerun event select page, ui_additional() is not called during login
-            if self.appear(RERUN_SELECT_CHECK, offset=(30, 30), interval=5):
-                self.device.click(SHOP_BACK_ARROW)
                 continue
             # Updates and maintenance
             if self.appear_then_click(MAINTENANCE_ANNOUNCE, offset=(30, 30), interval=5):
