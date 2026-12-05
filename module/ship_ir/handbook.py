@@ -21,12 +21,9 @@ from module.logger import logger
 
 class Handbook(Dock):
 
-    def ui_additional(self, get_ship=True):
+    def ui_additional(self):
         """
         Handle all annoying popups during UI switching.
-
-        Args:
-            get_ship:
         """
         # Popups appear at page_os
         # Has a popup_confirm variant
@@ -41,7 +38,7 @@ class Handbook(Dock):
             return True
 
         # Popups appear at page_main, page_reward
-        if self.ui_page_main_popups(get_ship=get_ship):
+        if self.ui_page_main_popups():
             return True
 
         # Story
