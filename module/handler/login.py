@@ -15,7 +15,6 @@ from module.map.assets import *
 from module.ui.assets import *
 from module.ui.page import page_campaign_menu
 from module.ui.ui import UI
-from module.ui_white.assets import RERUN_SELECT_CHECK
 
 
 class LoginHandler(UI):
@@ -34,6 +33,9 @@ class LoginHandler(UI):
 
         confirm_timer = Timer(1.5, count=4).start()
         orientation_timer = Timer(10)
+        # Standalone timer, ui_page_main_popups() also uses POPUP_CONFIRM but with interval=2,
+        # different intervals on the same button reset each other
+        popup_timer = Timer(8)
         login_success = False
         self.device.stuck_record_clear()
         self.device.click_record_clear()
@@ -53,11 +55,9 @@ class LoginHandler(UI):
 
             self.device.screenshot()
 
-            # End
-            if self.is_in_main():
-                if confirm_timer.reached():
-                    logger.info('Login to main confirm')
-                    break
+            in_main = self.is_in_main()
+            if in_main:
+                login_success = True
             else:
                 confirm_timer.reset()
 
@@ -67,43 +67,34 @@ class LoginHandler(UI):
                 if not login_success:
                     logger.info('Login success')
                     login_success = True
+                continue
             if self.appear(ANDROID_NO_RESPOND, offset=(30, 30), interval=5):
                 logger.warning('Emulator no respond')
                 self.device.click_record_add(ANDROID_NO_RESPOND)
                 self.device.click_record_check()
                 self.device.click(ANDROID_NO_RESPOND, control_check=False)
                 continue
-            if self.appear_then_click(LOGIN_ANNOUNCE, offset=(30, 30), interval=5):
-                continue
-            if self.appear_then_click(LOGIN_ANNOUNCE_2, offset=(30, 30), interval=5):
-                continue
-            if self.appear(EVENT_LIST_CHECK, offset=(30, 30), interval=5) \
-                    or self.appear(RERUN_SELECT_CHECK, offset=(30, 30), interval=5):
-                self.device.click(BACK_ARROW)
-                continue
             # Updates and maintenance
-            if self.appear_then_click(MAINTENANCE_ANNOUNCE, offset=(30, 30), interval=5):
+            if self.appear_then_click(MAINTENANCE_ANNOUNCE, offset=(30, 15), interval=5):
                 continue
             if self.appear_then_click(LOGIN_GAME_UPDATE, offset=(30, 30), interval=5):
                 continue
             if server.server == 'cn' and not login_success:
                 if self.handle_cn_user_agreement():
                     continue
-            # Player return
-            if self.appear_then_click(LOGIN_RETURN_SIGN, offset=(30, 30), interval=5):
-                continue
-            if self.appear_then_click(LOGIN_RETURN_INFO, offset=(30, 30), interval=5):
-                continue
-            if self.appear_then_click(AVATAR_EXPIRED, offset=(30, 30), interval=5):
-                continue
             # Popups
-            if self.handle_popup_confirm('LOGIN',interval=8):
+            if popup_timer.reached() and self.handle_popup_confirm('LOGIN'):
+                popup_timer.reset()
                 continue
             if self.handle_urgent_commission():
                 continue
-            # Popups appear at page_main
+            # The Reflux guide leaves the main page visible underneath.
             if self.ui_page_main_popups():
-                return True
+                confirm_timer.reset()
+                continue
+            if in_main and confirm_timer.reached():
+                logger.info('Login to main confirm')
+                break
             # Always goto page_main
             if self.appear_then_click(GOTO_MAIN, offset=(30, 30), interval=5):
                 continue
