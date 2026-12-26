@@ -638,7 +638,7 @@
     },
     "Serial": {
       "name": "模擬器 Serial",
-      "help": "常見的模擬器 Serial 可以查詢下方列表\n填 \"auto\" 自動檢測模擬器，多個模擬器正在運行或使用不支援自動檢測的模擬器時無法使用 \"auto\"，必須手動填寫\n模擬器預設 Serial：\n- 藍疊模擬器 127.0.0.1:5555\n- 藍疊模擬器4 Hyper-v版，填\"bluestacks4-hyperv\"自動連接，多開填\"bluestacks4-hyperv-2\"以此類推\n- 藍疊模擬器5 Hyper-v版，填\"bluestacks5-hyperv\"自動連接，多開填\"bluestacks5-hyperv-1\"以此類推\n- 夜神模擬器 127.0.0.1:62001\n- 夜神模擬器64位元 127.0.0.1:59865\n- MuMu模擬器/MuMu模擬器X 127.0.0.1:7555\n- MuMu模擬器12 127.0.0.1:16384\n- 逍遙模擬器 127.0.0.1:21503\n- 雷電模擬器 emulator-5554 或 127.0.0.1:5555\n如果你使用了模擬器的多開功能，他們的 Serial 將不是預設的，可以在 console.bat 中執行 `adb devices` 查詢，或根據模擬器官方的教程填寫"
+      "help": "常見的模擬器 Serial 可以查詢下方列表\n填 \"auto\" 自動檢測模擬器，多個模擬器正在運行或使用不支援自動檢測的模擬器時無法使用 \"auto\"，必須手動填寫\n模擬器預設 Serial：\n- 藍疊模擬器 127.0.0.1:5555\n- 藍疊模擬器4 Hyper-v版，填\"bluestacks4-hyperv\"自動連接，多開填\"bluestacks4-hyperv-2\"以此類推\n- 藍疊模擬器5 Hyper-v版，填\"bluestacks5-hyperv\"自動連接，多開填\"bluestacks5-hyperv-1\"以此類推\n- 夜神模擬器 127.0.0.1:62001\n- 夜神模擬器64位元 127.0.0.1:59865\n- MuMu模擬器/MuMu模擬器X 127.0.0.1:7555\n- MuMu模擬器12 127.0.0.1:16384\n- TapTap模擬器 127.0.0.1:16416\n- 逍遙模擬器 127.0.0.1:21503\n- 雷電模擬器 emulator-5554 或 127.0.0.1:5555\n如果你使用了模擬器的多開功能，他們的 Serial 將不是預設的，可以在 console.bat 中執行 `adb devices` 查詢，或根據模擬器官方的教程填寫"
     },
     "PackageName": {
       "name": "遊戲伺服器",
@@ -1140,7 +1140,7 @@
       "event_20261008_cn": "自選輕量復刻",
       "event_20261022_cn": "飓风与雾霭回廊",
       "event_20261203_cn": "Capsule Rerun",
-      "event_20261216_cn": "To You My Hero",
+      "event_20261216_cn": "致我的主角",
       "raid_20200624": "特別演習埃塞克斯級(復刻)",
       "raid_20210708": "復刻穿越彼方的水線",
       "raid_20220127": "演習神秘事件調查",
@@ -1826,7 +1826,7 @@
     },
     "UnlockSSRShip": {
       "name": "解鎖SSR艦船",
-      "help": ""
+      "help": "活動期間為每種未獲得的SSR艦船預留PT，活動結束後優先各買一艘。\n解鎖後仍可依過濾器繼續購買同名艦船。預設的「全部」過濾器將 ShipSSR 排在最後。"
     },
     "BuyURShip": {
       "name": "購買X艘UR艦船",
@@ -1843,7 +1843,7 @@
     },
     "CustomFilter": {
       "name": "自定義活動商店過濾器",
-      "help": "使用自定義過濾器需將 \"活動商店過濾器\" 設定為 \"自定義過濾器\"，並閱讀 https://github.com/LmeSzinc/AzurLaneAutoScript/wiki/filter_string_cn"
+      "help": "將「活動商店過濾器」設為「自定義」後生效。\nEventItem 包含成品裝備、裝備外觀、直接兌換的限定指揮喵和特殊兵裝。裝備設計圖使用 GearDesignPlan。科研藍圖按 PR 和 DR 篩選，不區分期數。\n舊過濾器中的 EquipUR 會替換為 EventItem，EquipSSR 會替換為 EventItem > GearDesignPlan。帶期數的科研藍圖會合併為 PR 或 DR。重複項目保留首次出現的位置。\nhttps://github.com/LmeSzinc/AzurLaneAutoScript/wiki/filter_string_cn"
     }
   },
   "Commission": {
@@ -2697,7 +2697,8 @@
       "taihou": "大鳳",
       "aegir": "埃吉爾",
       "nakhimov": "納希莫夫海軍上將",
-      "implacable": "怨仇"
+      "implacable": "怨仇",
+      "yorktown": "約克鎮"
     }
   },
   "Daily": {

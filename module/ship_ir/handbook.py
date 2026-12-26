@@ -105,7 +105,7 @@ class Handbook(Dock):
         # Login
         if self.appear_then_click(LOGIN_CHECK, offset=(30, 30), interval=3):
             return True
-        if self.appear_then_click(MAINTENANCE_ANNOUNCE, offset=(30, 30), interval=3):
+        if self.appear_then_click(MAINTENANCE_ANNOUNCE, offset=(30, 15), interval=3):
             return True
 
         # Mistaken click
